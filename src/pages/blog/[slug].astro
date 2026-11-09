@@ -115,7 +115,7 @@ const catColor = categoryColors[post.data.category] || 'bg-slate-100 text-slate-
 
   <!-- 正文 -->
   <article class="container-prose py-12 sm:py-16">
-    <div class="prose prose-slate max-w-none prose-headings:font-bold prose-headings:text-ink prose-h2:mt-10 prose-h2:mb-4 prose-h3:mt-8 prose-h3:mb-3 prose-p:leading-relaxed prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-code:rounded prose-code:bg-surface-subtle prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-card prose-pre:bg-surface-subtle prose-pre:text-ink prose-img:rounded-card prose-blockquote:border-l-accent prose-blockquote:border-l-4 prose-blockquote:text-ink-light prose-li:my-0.5 prose-ul:my-4 prose-ol:my-4">
+    <div class="prose prose-slate max-w-none prose-headings:font-bold prose-headings:text-ink prose-h2:mt-10 prose-h2:mb-4 prose-h3:mt-8 prose-h3:mb-3 prose-p:leading-relaxed prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-pre:rounded-card prose-pre:my-6 prose-pre:py-4 prose-pre:text-sm prose-pre:leading-relaxed prose-img:rounded-card prose-blockquote:border-l-accent prose-blockquote:border-l-4 prose-blockquote:text-ink-light prose-li:my-0.5 prose-ul:my-4 prose-ol:my-4">
       <Content />
     </div>
 
@@ -160,3 +160,24 @@ const catColor = categoryColors[post.data.category] || 'bg-slate-100 text-slate-
     </div>
   </section>
 </Base>
+
+<style is:global>
+  /* 行内代码：只作用于非 pre 容器内的 code，避免影响代码块 */
+  .prose :where(p, li, td, blockquote) code {
+    @apply rounded bg-surface-subtle px-1.5 py-0.5 text-sm font-normal text-ink;
+  }
+  .prose :where(p, li, td, blockquote) code::before,
+  .prose :where(p, li, td, blockquote) code::after {
+    content: none;
+  }
+  /* 代码块：Shiki 已带内联背景色，这里补圆角与内边距 */
+  .prose pre.astro-code {
+    @apply rounded-card py-4 text-sm leading-relaxed;
+  }
+  .prose pre.astro-code code {
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+</style>
