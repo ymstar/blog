@@ -66,6 +66,7 @@ const catColor = categoryColors[post.data.category] || 'bg-slate-100 text-slate-
   type="article"
   publishedTime={post.data.pubDate}
   tags={post.data.tags}
+  reading
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <!-- 文章头部 -->

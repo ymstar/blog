@@ -2,37 +2,38 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-surface-border bg-surface-subtle">
-  <div class="container-page flex flex-col items-center gap-4 py-8 sm:flex-row sm:justify-between">
-    <p class="text-sm text-ink-muted">
-      © {year} 阿呆 · 用 Astro 构建
-    </p>
-    <div class="flex items-center gap-6">
+<footer class="border-t border-surface-border">
+  <div class="container-page flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-base text-ink-muted">© {year} 阿呆</p>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <a
+        href="https://knowledge.ymstar.cn/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-base text-ink-light hover:text-accent"
+      >
+        知识站 ↗
+      </a>
       <a
         href="https://github.com/ymstar"
         target="_blank"
         rel="noopener noreferrer"
-        class="text-sm text-ink-light hover:text-ink"
+        class="text-base text-ink-light hover:text-accent"
       >
-        GitHub
-      </a>
-      <a
-        href="mailto:ymstar2026@163.com"
-        class="text-sm text-ink-light hover:text-ink"
-      >
-        邮箱
+        GitHub ↗
       </a>
       <a
         href="https://www.zhihu.com/people/Coder-adai"
         target="_blank"
         rel="noopener noreferrer"
-        class="text-sm text-ink-light hover:text-ink"
+        class="text-base text-ink-light hover:text-accent"
       >
-        知乎
+        知乎 ↗
       </a>
-      <span class="text-sm text-ink-light" title="微信号">
-        微信：SYM612ym
-      </span>
+      <a href="mailto:ymstar2026@163.com" class="text-base text-ink-light hover:text-accent">
+        邮箱
+      </a>
+      <span class="text-base text-ink-light">微信 SYM612ym</span>
     </div>
   </div>
 </footer>

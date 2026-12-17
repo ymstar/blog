@@ -135,26 +135,20 @@ const contacts = [
 
 <Base
   title="关于 · 阿呆"
-  description="阿呆，软件工程师 & Indie Maker。从 Java / DevOps 走向 AI / Agent 方向。知乎【阿呆】，公众号【AI搞钱实战录】。"
+  description="一个每天都在和 Agent 抢饭吃的程序员。阿呆的经历、产品和联系方式。"
 >
   <div class="container-prose py-16 sm:py-20">
     <!-- ① 开场区 -->
-    <div class="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
-      <img
-        src="/avatar.jpeg"
-        alt="阿呆"
-        width="120"
-        height="120"
-        class="h-24 w-24 rounded-full border-4 border-surface-subtle object-cover shadow-md sm:h-30 sm:w-30"
-      />
-      <div class="text-center sm:text-left">
-        <h1 class="text-3xl font-bold text-ink sm:text-4xl">阿呆</h1>
-        <p class="mt-2 text-base text-ink-light sm:text-lg">
-          软件工程师 &amp; Indie Maker · 从 Java/DevOps 走向 AI/Agent
+    <div class="about-open">
+      <img src="/ip/cross-half.png" alt="阿呆抱着胳膊" width="293" height="570" />
+      <div>
+        <h1 class="font-serif text-4xl font-semibold text-ink sm:text-5xl">阿呆</h1>
+        <p class="mt-3 font-serif text-2xl leading-snug text-ink">
+          <span class="block">一个每天都在和</span>
+          <span class="block whitespace-nowrap">Agent 抢饭吃的程序员</span>
         </p>
-        <p class="mt-1 text-sm text-ink-muted">
-          知乎【阿呆】 · 公众号【AI搞钱实战录】
-        </p>
+        <p class="mt-4 text-ink-light">知乎「阿呆不废话」</p>
+        <p class="text-ink-light">公众号「AI搞钱实战录」</p>
       </div>
     </div>
 
@@ -357,3 +351,29 @@ const contacts = [
     </div>
   </div>
 </Base>
+
+<style>
+  .about-open {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2rem 3rem;
+    align-items: end;
+  }
+  .about-open img {
+    height: 22rem;
+    width: auto;
+  }
+  @media (max-width: 640px) {
+    .about-open {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+    }
+    .about-open img {
+      height: 16rem;
+    }
+    .about-open p {
+      max-width: none;
+    }
+  }
+</style>

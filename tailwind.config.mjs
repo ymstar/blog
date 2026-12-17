@@ -5,28 +5,34 @@ export default {
     extend: {
       colors: {
         accent: {
-          DEFAULT: '#3B82F6',
-          light: '#60A5FA',
-          dark: '#2563EB',
+          DEFAULT: '#1B7456',
+          light: '#76B6A1',
+          dark: '#155B44',
         },
         ink: {
-          DEFAULT: '#1E293B',
-          light: '#475569',
-          muted: '#94A3B8',
+          DEFAULT: '#1C1F1E',
+          light: '#3E4644',
+          muted: '#52605C',
         },
         surface: {
-          DEFAULT: '#FFFFFF',
-          subtle: '#F8FAFC',
-          border: '#E2E8F0',
+          DEFAULT: '#F7F8F7',
+          subtle: '#EEF2F0',
+          border: '#E1E6E3',
+          night: '#161A19',
         },
       },
       fontFamily: {
         sans: [
-          'system-ui',
-          '-apple-system',
+          '"Noto Sans SC"',
           'PingFang SC',
           'Microsoft YaHei',
           'sans-serif',
+        ],
+        serif: [
+          '"Noto Serif SC"',
+          'Songti SC',
+          'STSong',
+          'serif',
         ],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },

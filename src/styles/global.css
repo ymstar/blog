@@ -5,12 +5,23 @@
 @layer base {
   html {
     @apply scroll-smooth;
+    background: #f7f8f7;
   }
   body {
     @apply bg-surface text-ink font-sans antialiased;
+    font-size: 17px;
+    line-height: 1.65;
   }
   a {
-    @apply transition-colors duration-200;
+    @apply transition-colors duration-150;
+  }
+  :focus-visible {
+    outline: 2px solid #1b7456;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #76b6a1;
+    color: #1c1f1e;
   }
 }
 
@@ -22,15 +33,105 @@
     @apply mx-auto max-w-prose px-6;
   }
   .card {
-    @apply rounded-card border border-surface-border bg-surface transition-all duration-200;
+    @apply bg-white;
   }
   .card-hover {
-    @apply hover:-translate-y-1 hover:shadow-lg hover:border-accent-light;
+    @apply hover:bg-surface-subtle;
+  }
+  .row-link {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.5rem 1.25rem;
+    align-items: baseline;
+    padding: 0.9rem 0;
+    border-top: 1px solid #e1e6e3;
+    color: inherit;
+    text-decoration: none;
+  }
+  .row-link:last-child {
+    border-bottom: 1px solid #e1e6e3;
+  }
+  .row-link:hover {
+    color: #1b7456;
+  }
+  @media (max-width: 800px) {
+    .row-link {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
   }
   .tag {
     @apply inline-flex items-center rounded-full bg-surface-subtle px-3 py-1 text-sm text-ink-light;
   }
   .link-accent {
     @apply text-accent hover:text-accent-dark;
+  }
+}
+
+/* 纸面跟指针：局部薄荷光，不替换系统光标。长文页关掉。 */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body:not(.is-reading) {
+    background-image: radial-gradient(
+      440px circle at var(--px, 50vw) var(--py, 28vh),
+      rgba(118, 182, 161, 0.32),
+      transparent 68%
+    );
+    background-attachment: fixed;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button {
+    transition:
+      color 150ms,
+      background-color 150ms,
+      scale 100ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  a:active,
+  button:active {
+    scale: 0.985;
+  }
+}
+
+.click-mark {
+  position: fixed;
+  z-index: 60;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 1.5px solid rgba(27, 116, 86, 0.72);
+  border-radius: 999px;
+  pointer-events: none;
+  animation: click-mark 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes click-mark {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a:active,
+  button:active {
+    scale: none;
+    transform: none;
+  }
+  .click-mark {
+    animation: click-mark-fade 150ms linear forwards;
+  }
+}
+
+@keyframes click-mark-fade {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
   }
 }

@@ -12,17 +12,19 @@ interface Props {
   author?: string;
   tags?: string[];
   noindex?: boolean;
+  reading?: boolean;
 }
 
 const {
   title = '阿呆 · ymstar',
-  description = '一个不务正业的程序员，不愿躺平的年轻人。分享 Java、分布式系统、Docker 等技术笔记。',
-  image = '/photo.png',
+  description = '一个每天都在和 Agent 抢饭吃的程序员。阿呆的作品、技术笔记和知识站。',
+  image = '/ip/og.jpg',
   type = 'website',
   publishedTime,
   author = '阿呆',
   tags = [],
   noindex = false,
+  reading = false,
 } = Astro.props;
 
 const siteName = '阿呆 · ymstar';
@@ -47,7 +49,14 @@ const ogTitle = title.includes('·') ? title : `${title} · ${siteName}`;
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -77,7 +86,7 @@ const ogTitle = title.includes('·') ? title : `${title} · ${siteName}`;
     <!-- RSS -->
     <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
   </head>
-  <body>
+  <body class={reading ? 'is-reading' : undefined}>
     <Nav />
     <main>
       <slot />
@@ -86,5 +95,43 @@ const ogTitle = title.includes('·') ? title : `${title} · ${siteName}`;
 
     <!-- 不蒜子访问统计 -->
     <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var x = window.innerWidth * 0.5;
+        var y = window.innerHeight * 0.28;
+        var frame = 0;
+        function track() {
+          return fine.matches && !reduce.matches && !document.body.classList.contains('is-reading');
+        }
+        function paint() {
+          frame = 0;
+          root.style.setProperty('--px', x + 'px');
+          root.style.setProperty('--py', y + 'px');
+        }
+        window.addEventListener('pointermove', function (event) {
+          if (!track() || event.pointerType === 'touch') return;
+          x = event.clientX;
+          y = event.clientY;
+          if (!frame) frame = requestAnimationFrame(paint);
+        }, { passive: true });
+        window.addEventListener('pointerdown', function (event) {
+          if (event.button !== 0) return;
+          var mark = document.createElement('span');
+          mark.className = 'click-mark';
+          mark.style.left = event.clientX + 'px';
+          mark.style.top = event.clientY + 'px';
+          document.body.appendChild(mark);
+          var backup = setTimeout(remove, 900);
+          mark.addEventListener('animationend', remove, { once: true });
+          function remove() {
+            clearTimeout(backup);
+            mark.remove();
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

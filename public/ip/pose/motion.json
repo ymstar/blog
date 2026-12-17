@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "type": "sprite-atlas",
+  "asset": "motion.webp",
+  "frameCount": 16,
+  "columns": 5,
+  "rows": 4,
+  "cellWidth": 592,
+  "cellHeight": 856,
+  "atlasWidth": 2960,
+  "atlasHeight": 3424,
+  "quality": 86,
+  "lossless": false,
+  "files": [
+    "f-01.png",
+    "f-02.png",
+    "f-03.png",
+    "f-04.png",
+    "f-05.png",
+    "f-06.png",
+    "f-07.png",
+    "f-08.png",
+    "f-09.png",
+    "f-10.png",
+    "f-11.png",
+    "f-12.png",
+    "f-13.png",
+    "f-14.png",
+    "f-15.png",
+    "f-16.png"
+  ]
+}
