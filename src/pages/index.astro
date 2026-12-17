@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import VisitorCounter from '../components/VisitorCounter.astro';
 import { projects } from '../data/projects';
 
 const posts = (await getCollection('posts'))
@@ -13,6 +14,7 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
 <Base title="阿呆" description={`${slogan}。作品、技术笔记，和能照做的课。`}>
   <section class="hero" data-pose-range>
     <div class="hero-pin">
+      <p class="season-mark" id="season-mark">冬·细雪</p>
       <div class="hero-stage">
         <div class="hero-copy">
           <h1 class="slogan">
@@ -21,17 +23,18 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
             <span>程序员</span>
           </h1>
           <a class="act" href="#know">看知识站</a>
+          <VisitorCounter />
         </div>
         <div class="bust-wrap">
           <div
             class="bust"
             data-pose
-            data-frames="16"
-            data-cols="5"
+            data-frames="32"
+            data-cols="8"
             data-rows="4"
             role="img"
             aria-label="阿呆抱着胳膊。向下滚动时，手会插进兜里。"
-            style="background-image: url(/ip/pose/motion.webp)"
+            style="background-image: url(/ip/pose/motion.webp?v=33)"
           ></div>
           <p class="pose-hint">往下滚</p>
         </div>
@@ -40,12 +43,12 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
   </section>
 
   <section id="know" class="know">
-    <div class="container-page know-inner">
-      <div class="know-copy">
+    <div class="split is-start container-page">
+      <img class="companion" src="/ip/think-half.png" alt="" width="312" height="620" />
+      <div class="split-copy">
         <h2>知识站</h2>
-        <p>不讲废话，把工作流拆成能照做的课。</p>
-      </div>
-      <div class="know-list">
+        <p class="section-lead">把我每天都在用的技术和工具拆成能照做的课</p>
+        <div class="know-list">
         <a href="https://knowledge.ymstar.cn/series/orca-bots-guide" target="_blank" rel="noopener noreferrer">
           <span class="kn">Orca &amp; Bots</span>
           <span class="kd">保姆级 · 5 节。从零认识 Orca 工作台。</span>
@@ -57,14 +60,23 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
           <span class="ka" aria-hidden="true">↗</span>
         </a>
       </div>
-      <a class="know-all" href="https://knowledge.ymstar.cn/" target="_blank" rel="noopener noreferrer">去知识站 ↗</a>
+        <a class="know-all" href="https://knowledge.ymstar.cn/" target="_blank" rel="noopener noreferrer">去知识站 ↗</a>
+      </div>
     </div>
   </section>
 
   <section id="work" class="work">
-    <div class="work-grid container-page">
-      <div>
+    <div class="split is-end container-page">
+      <img
+        class="companion"
+        src="/ip/thumb-half.png"
+        alt=""
+        width="318"
+        height="609"
+      />
+      <div class="split-copy">
         <h2>做成的</h2>
+        <p class="section-lead">从我的真实问题出发，做成的一些产品</p>
         <ul>
           {projects.map((project) => (
             <li>
@@ -78,18 +90,11 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
           ))}
         </ul>
       </div>
-      <img
-        class="companion"
-        src="/ip/thumb-half.png"
-        alt=""
-        width="318"
-        height="609"
-      />
     </div>
   </section>
 
   <section class="sheet">
-    <div class="sheet-grid container-page">
+    <div class="split is-start container-page">
       <img
         class="companion pockets"
         src="/ip/pockets-half.png"
@@ -97,11 +102,12 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
         width="325"
         height="724"
       />
-      <div>
+      <div class="split-copy">
         <div class="sheet-head">
           <h2>写过的</h2>
           <a href="/blog">全部文章</a>
         </div>
+        <p class="section-lead">偶尔把一些心得写下来</p>
         <div>
           {posts.map((post) => (
             <a class="row-link" href={`/blog/${post.slug}`}>
@@ -120,12 +126,12 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
   </section>
 
   <section class="close" id="contact">
-    <div class="container-page">
-      <div class="close-head">
-        <img class="companion" src="/ip/heart-half.png" alt="" width="616" height="952" />
+    <div class="split is-end container-page">
+      <img class="companion" src="/ip/heart-half.png" alt="" width="616" height="952" />
+      <div class="split-copy">
         <h2>联系</h2>
-      </div>
-      <div class="platforms">
+        <p class="section-lead">你可以在这些地方找到我</p>
+        <div class="platforms">
         <a href="https://github.com/ymstar" target="_blank" rel="noopener noreferrer">
           <span class="mark" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.32.1-2.75 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.43.2 2.49.1 2.75.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
@@ -160,13 +166,7 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
           <span class="handle">SYM612ym</span>
           <span class="go">复制</span>
         </button>
-        <button type="button" data-copy="AI搞钱实战录" aria-label="复制公众号名称 AI搞钱实战录">
-          <span class="mark" aria-hidden="true">公</span>
-          <span class="idx">05</span>
-          <span class="pname">公众号<span class="bar" aria-hidden="true"></span></span>
-          <span class="handle">AI搞钱实战录</span>
-          <span class="go">复制</span>
-        </button>
+        </div>
       </div>
     </div>
   </section>
@@ -183,9 +183,7 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
     height: calc(100svh - 4rem);
   }
 
-  .hero-stage,
-  .work-grid,
-  .sheet-grid {
+  .hero-stage {
     display: grid;
     align-items: center;
   }
@@ -214,6 +212,12 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
     white-space: nowrap;
   }
 
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .act {
     display: inline-block;
     margin-top: 1.25rem;
@@ -233,12 +237,27 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
     align-content: end;
   }
 
+  .season-mark {
+    position: absolute;
+    z-index: 2;
+    top: 1.35rem;
+    left: max(1.5rem, calc(50% - 36rem));
+    margin: 0;
+    writing-mode: vertical-rl;
+    font-family: "Ma Shan Zheng", "KaiTi", "STKaiti", cursive;
+    font-size: 2.45rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    line-height: 1.15;
+    color: #2c3330;
+  }
+
   .bust {
     height: min(64vh, 560px);
-    width: calc(min(64vh, 560px) * 592 / 856);
+    width: calc(min(64vh, 560px) * 512 / 740);
     background-repeat: no-repeat;
     background-position: 0 0;
-    background-size: 500% 400%;
+    background-size: 800% 400%;
   }
 
   .pose-hint {
@@ -252,17 +271,36 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
     opacity: 0;
   }
 
+  .split {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2rem 3.5rem;
+    align-items: start;
+  }
+
+  .split.is-end {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .split.is-end > .companion {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .split.is-end > .split-copy {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+  }
+
   .work {
     scroll-margin-top: 4rem;
     padding-bottom: 1rem;
   }
 
-  .work-grid {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2rem 3rem;
+  .work .split {
     padding-top: 4.5rem;
     padding-bottom: 3rem;
-    align-items: start;
   }
 
   .work h2,
@@ -276,17 +314,27 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
   }
 
   .work ul {
+    display: grid;
+    grid-template-columns: 2.75rem max-content minmax(0, max-content) auto;
+    justify-content: end;
+    column-gap: 1.15rem;
+    width: 100%;
     margin-top: 1.75rem;
+  }
+
+  .work li {
+    display: contents;
   }
 
   .work a {
     display: grid;
-    grid-template-columns: auto max-content minmax(0, 1fr) auto;
-    gap: 0.75rem 1.15rem;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
     align-items: center;
     padding: 0.85rem 0;
     border-top: 1px solid #e1e6e3;
     color: inherit;
+    text-align: left;
     text-decoration: none;
   }
 
@@ -306,6 +354,7 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
   }
 
   .wd {
+    min-width: 0;
     color: #52605c;
   }
 
@@ -315,13 +364,7 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
   }
 
   .sheet {
-    padding: 4.5rem 0;
-  }
-
-  .sheet-grid {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 2.5rem 3.5rem;
-    align-items: start;
+    padding: 4.5rem 0 3rem;
   }
 
   .sheet-head {
@@ -369,21 +412,31 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
     padding-bottom: 1rem;
   }
 
-  .know-inner {
-    display: grid;
-    gap: 1.5rem;
+  .know .split {
     padding-top: 4.5rem;
     padding-bottom: 2rem;
   }
 
-  .know p {
+  .section-lead {
     margin-top: 0.85rem;
-    max-width: 22em;
+    margin-bottom: 1.35rem;
     color: #1c1f1e;
     font-family: "Noto Serif SC", Songti SC, serif;
     font-size: clamp(1.35rem, 2vw, 1.7rem);
     line-height: 1.45;
     text-wrap: pretty;
+  }
+
+  .is-start .section-lead {
+    max-width: 24em;
+  }
+
+  .know-list {
+    margin-top: 1.5rem;
+  }
+
+  .know-all {
+    margin-top: 1.35rem;
   }
 
   .know-list a {
@@ -424,21 +477,20 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
     padding: 4rem 0 4.5rem;
   }
 
-  .close-head {
-    display: flex;
-    align-items: flex-end;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
+  .close h2 {
+    margin-bottom: 0;
   }
 
-  .close-head .companion {
-    height: 7.5rem;
+  .platforms {
+    width: 100%;
+    margin-top: 1.25rem;
   }
 
   .platforms a,
   .platforms button {
+    position: relative;
     display: grid;
-    grid-template-columns: 2.75rem 2.4rem minmax(8rem, 14rem) minmax(0, 1fr) auto;
+    grid-template-columns: 2.75rem 2.4rem minmax(8.5rem, 14rem) minmax(0, 1fr) auto;
     align-items: center;
     column-gap: 1.15rem;
     width: 100%;
@@ -505,10 +557,13 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
   }
 
   .handle {
+    justify-self: start;
     color: #52605c;
+    text-align: left;
   }
 
   .go {
+    justify-self: end;
     color: #1b7456;
     font-weight: 500;
     opacity: 0;
@@ -542,9 +597,7 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
   }
 
   @media (max-width: 800px) {
-    .hero-stage,
-    .work-grid,
-    .sheet-grid {
+    .hero-stage {
       grid-template-columns: 1fr;
       justify-items: center;
       text-align: center;
@@ -557,6 +610,7 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
 
     .hero-copy {
       order: 2;
+      align-items: center;
     }
 
     .bust-wrap {
@@ -564,42 +618,61 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
       justify-items: center;
     }
 
+    .season-mark {
+      position: static;
+      writing-mode: horizontal-tb;
+      margin: 0.2rem auto 0.15rem;
+      font-size: 1.85rem;
+      letter-spacing: 0.12em;
+      text-align: center;
+    }
+
     .slogan {
       align-items: center;
       font-size: 1.85rem;
     }
 
-    .know p {
+    .section-lead {
       text-wrap: balance;
     }
 
     .bust {
       height: min(52vh, 420px);
-      width: calc(min(52vh, 420px) * 592 / 856);
+      width: calc(min(52vh, 420px) * 512 / 740);
     }
 
-    .work-grid,
-    .sheet-grid,
-    .close-head {
-      justify-items: stretch;
-      text-align: left;
+    .split,
+    .split.is-end {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
     }
 
-    .close-head {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .companion,
-    .pockets {
+    .split > .companion,
+    .split.is-end > .companion {
+      grid-column: 1;
+      grid-row: 1;
       height: 9rem;
       justify-self: center;
-      order: -1;
+    }
+
+    .split.is-end > .split-copy {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .work ul,
+    .platforms {
+      display: block;
+    }
+
+    .work li {
+      display: block;
     }
 
     .work a {
+      grid-column: auto;
       grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.35rem 0.85rem;
     }
 
     .know-list a {
@@ -609,6 +682,14 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
     .wi {
       grid-column: 1;
       grid-row: 1;
+    }
+
+    .wn,
+    .wd,
+    .pname,
+    .handle {
+      justify-self: end;
+      max-width: 100%;
     }
 
     .wn {
@@ -645,7 +726,9 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
 
     .platforms a,
     .platforms button {
+      grid-column: auto;
       grid-template-columns: auto auto minmax(0, 1fr) auto;
+      column-gap: 0.85rem;
       row-gap: 0.2rem;
     }
 
@@ -670,6 +753,7 @@ const slogan = '一个每天都在和 Agent 抢饭吃的程序员';
     }
 
     .go {
+      position: static;
       grid-column: 4;
       grid-row: 1;
     }

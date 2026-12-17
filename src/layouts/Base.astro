@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import SeasonField from '../components/SeasonField.astro';
 
 interface Props {
   title?: string;
@@ -52,7 +53,7 @@ const ogTitle = title.includes('·') ? title : `${title} · ${siteName}`;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" />
@@ -86,7 +87,8 @@ const ogTitle = title.includes('·') ? title : `${title} · ${siteName}`;
     <!-- RSS -->
     <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
   </head>
-  <body class={reading ? 'is-reading' : undefined}>
+  <body class={reading ? 'is-reading' : undefined} data-season="winter">
+    <SeasonField />
     <Nav />
     <main>
       <slot />

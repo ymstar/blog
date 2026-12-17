@@ -1,0 +1,366 @@
+<div class="season-wash" aria-hidden="true"></div>
+<canvas class="season-field" id="season-field" aria-hidden="true"></canvas>
+
+<style is:global>
+  body[data-season="spring"] {
+    --paper: #e7f2e4;
+    --wash: radial-gradient(ellipse at 78% -8%, rgba(244, 176, 196, 0.42), transparent 52%);
+    --season-line: #d3e4cf;
+  }
+  body[data-season="summer"] {
+    --paper: #c9dcc6;
+    --wash:
+      radial-gradient(ellipse at 50% -12%, rgba(168, 188, 150, 0.45), transparent 52%),
+      radial-gradient(ellipse at 78% 118%, rgba(72, 104, 68, 0.22), transparent 48%);
+    --season-line: #c3d4c2;
+  }
+  body[data-season="autumn"] {
+    --paper: #f3e2d0;
+    --wash: radial-gradient(ellipse at 0% 110%, rgba(168, 78, 36, 0.2), transparent 48%);
+    --season-line: #e3d0ba;
+  }
+  body[data-season="winter"] {
+    --paper: #d3e2ef;
+    --wash: radial-gradient(ellipse at 50% 120%, rgba(168, 190, 210, 0.55), transparent 52%);
+    --season-line: #c3d3e2;
+  }
+  html:has(body[data-season]) {
+    background-color: var(--paper);
+  }
+  body[data-season] {
+    background-color: var(--paper);
+  }
+  body[data-season] header {
+    background-color: color-mix(in srgb, var(--paper) 90%, transparent);
+    border-bottom-color: var(--season-line);
+  }
+  .season-wash,
+  .season-field {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .season-wash {
+    z-index: 0;
+    background: var(--wash);
+  }
+  .season-field {
+    z-index: 1;
+  }
+  body[data-season] main,
+  body[data-season] footer {
+    position: relative;
+    z-index: 2;
+  }
+  body.is-reading .season-field {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body[data-season],
+    body[data-season] header,
+    .season-wash {
+      transition:
+        background-color 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        background 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var labels = { spring: "春·落英", summer: "夏·萤火", autumn: "秋·落叶", winter: "冬·细雪" };
+    var seasons = ["winter", "winter", "spring", "spring", "spring", "summer", "summer", "summer", "autumn", "autumn", "autumn", "winter"];
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var lowEnd = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+      (navigator.deviceMemory && navigator.deviceMemory <= 4);
+    var reading = document.body.classList.contains("is-reading");
+    var still = reduce || lowEnd || reading;
+    var canvas = document.getElementById("season-field");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var dpr = 1;
+    var width = 0;
+    var height = 0;
+    var bits = [];
+    var season = "winter";
+    var fade = 1;
+    var loopGen = 0;
+    var looping = false;
+    var onScreen = true;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+
+    function make(kind, born) {
+      var bit = {
+        kind: kind,
+        x: rand(0, width),
+        y: born ? rand(-48, height + 24) : rand(-height * 0.15, -10),
+        spin: rand(0, Math.PI * 2),
+        sway: rand(0, Math.PI * 2),
+        flutter: rand(0.55, 1.25)
+      };
+      if (kind === "snow") {
+        bit.r = rand(7, 16);
+        bit.vy = rand(12, 26);
+        bit.wind = rand(-8, 10);
+        bit.vr = rand(-0.35, 0.35);
+        bit.alpha = rand(0.82, 1);
+        bit.style = Math.floor(Math.random() * 3);
+      } else if (kind === "petal") {
+        bit.r = rand(16, 26);
+        bit.vy = rand(10, 20);
+        bit.wind = rand(-16, 18);
+        bit.vr = rand(-0.45, 0.45);
+        bit.alpha = rand(0.82, 0.96);
+        bit.lean = rand(-0.35, 0.35);
+      } else if (kind === "leaf") {
+        bit.r = rand(16, 28);
+        bit.vy = rand(16, 30);
+        bit.wind = rand(14, 34);
+        bit.vr = rand(-1.2, 1.2);
+        bit.alpha = rand(0.84, 0.98);
+        bit.color = ["#a34722", "#c46a32", "#8a4e28", "#d4893a"][Math.floor(Math.random() * 4)];
+      } else {
+        bit.r = rand(1.6, 2.6);
+        bit.halo = rand(16, 28);
+        bit.vy = rand(-8, 5);
+        bit.wind = rand(-16, 16);
+        bit.alpha = 1;
+        bit.blink = rand(0.7, 1.5);
+        bit.phase = rand(0.6, 2.5);
+        bit.y = born ? rand(0, height) : rand(-30, -8);
+      }
+      return bit;
+    }
+
+    function populate(next, born) {
+      var plan = {
+        spring: [["petal", 11]],
+        summer: [["firefly", 14]],
+        autumn: [["leaf", 7]],
+        winter: [["snow", 18]]
+      }[next];
+      var scale = Math.min(1.15, Math.max(0.72, (width * height) / (1280 * 800)));
+      bits = [];
+      if (!plan || reading) return;
+      plan.forEach(function (pair) {
+        var n = Math.max(pair[0] === "firefly" ? 8 : 5, Math.round(pair[1] * scale));
+        for (var i = 0; i < n; i++) bits.push(make(pair[0], born));
+      });
+    }
+
+    function petal(s) {
+      var blush = ctx.createLinearGradient(0, s * 0.7, 0, -s * 0.8);
+      blush.addColorStop(0, "#f0a3b8");
+      blush.addColorStop(0.62, "#f7c6d4");
+      blush.addColorStop(1, "#fff8f9");
+      ctx.fillStyle = blush;
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.78);
+      ctx.bezierCurveTo(-s * 0.2, s * 0.42, -s * 0.58, -s * 0.02, -s * 0.4, -s * 0.48);
+      ctx.bezierCurveTo(-s * 0.28, -s * 0.78, -s * 0.08, -s * 0.66, 0, -s * 0.56);
+      ctx.bezierCurveTo(s * 0.08, -s * 0.66, s * 0.28, -s * 0.78, s * 0.4, -s * 0.48);
+      ctx.bezierCurveTo(s * 0.58, -s * 0.02, s * 0.2, s * 0.42, 0, s * 0.78);
+      ctx.closePath();
+      ctx.fill();
+      ctx.save();
+      ctx.globalAlpha *= 0.45;
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.ellipse(s * 0.06, s * 0.02, s * 0.14, s * 0.36, 0.15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function snowflake(r, style) {
+      var i;
+      var branchAt;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "rgba(86, 118, 148, 0.35)";
+      ctx.lineWidth = Math.max(1.1, r * 0.09);
+      ctx.save();
+      ctx.translate(0.7, 1.1);
+      trace();
+      ctx.restore();
+      ctx.strokeStyle = "#ffffff";
+      ctx.fillStyle = "#ffffff";
+      trace();
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(1.1, r * 0.09), 0, Math.PI * 2);
+      ctx.fill();
+
+      function trace() {
+        for (i = 0; i < 6; i++) {
+          ctx.save();
+          ctx.rotate(i * Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -r);
+          branchAt = style === 1 ? 0.62 : 0.46;
+          ctx.moveTo(0, -r * branchAt);
+          ctx.lineTo(r * 0.26, -r * (branchAt + 0.16));
+          ctx.moveTo(0, -r * branchAt);
+          ctx.lineTo(-r * 0.26, -r * (branchAt + 0.16));
+          if (style === 2) {
+            ctx.moveTo(0, -r * 0.74);
+            ctx.lineTo(r * 0.16, -r * 0.86);
+            ctx.moveTo(0, -r * 0.74);
+            ctx.lineTo(-r * 0.16, -r * 0.86);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+
+    function leaf(s) {
+      ctx.beginPath();
+      ctx.moveTo(0, -s);
+      ctx.bezierCurveTo(s * 0.72, -s * 0.35, s * 0.55, s * 0.35, 0, s);
+      ctx.bezierCurveTo(-s * 0.55, s * 0.35, -s * 0.72, -s * 0.35, 0, -s);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.72);
+      ctx.lineTo(0, s * 0.72);
+      ctx.moveTo(0, -s * 0.15);
+      ctx.lineTo(s * 0.28, s * 0.05);
+      ctx.moveTo(0, s * 0.12);
+      ctx.lineTo(-s * 0.26, s * 0.32);
+      ctx.stroke();
+    }
+
+    function drawBit(bit) {
+      ctx.save();
+      ctx.translate(bit.x, bit.y);
+      ctx.rotate(bit.spin);
+      ctx.globalAlpha = bit.alpha * fade;
+      if (bit.kind === "snow") {
+        snowflake(bit.r, bit.style);
+      } else if (bit.kind === "firefly") {
+        var pulse = 0.12 + 0.88 * Math.pow(Math.max(0, Math.sin(bit.phase)), 2);
+        var glow = ctx.createRadialGradient(0, 0, 0, 0, 0, bit.halo);
+        glow.addColorStop(0, "rgba(255, 250, 214, " + (0.95 * pulse) + ")");
+        glow.addColorStop(0.16, "rgba(255, 196, 48, " + (0.9 * pulse) + ")");
+        glow.addColorStop(0.42, "rgba(210, 220, 70, " + (0.4 * pulse) + ")");
+        glow.addColorStop(1, "rgba(176, 206, 78, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, bit.halo, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = pulse * fade;
+        ctx.fillStyle = "#fff8d8";
+        ctx.beginPath();
+        ctx.arc(0, 0, bit.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (bit.kind === "petal") {
+        ctx.rotate(bit.lean || 0);
+        petal(bit.r);
+      } else {
+        ctx.fillStyle = bit.color;
+        ctx.strokeStyle = "rgba(62, 28, 12, 0.55)";
+        ctx.lineWidth = 1;
+        leaf(bit.r);
+      }
+      ctx.restore();
+    }
+
+    function paint() {
+      ctx.clearRect(0, 0, width, height);
+      for (var i = 0; i < bits.length; i++) drawBit(bits[i]);
+    }
+
+    function startLoop() {
+      if (still || looping || !onScreen || document.hidden) return;
+      looping = true;
+      var gen = ++loopGen;
+      var prev = 0;
+      requestAnimationFrame(function tick(now) {
+        if (gen !== loopGen) return;
+        if (!prev) {
+          prev = now;
+          requestAnimationFrame(tick);
+          return;
+        }
+        var dt = (now - prev) / 1000;
+        prev = now;
+        if (dt > 0.05) {
+          requestAnimationFrame(tick);
+          return;
+        }
+        if (fade < 1) fade = Math.min(1, fade + dt * 1.5);
+        for (var i = 0; i < bits.length; i++) {
+          var bit = bits[i];
+          bit.sway += dt * bit.flutter;
+          if (bit.kind === "firefly") bit.phase += dt * bit.blink;
+          bit.x += (bit.wind + Math.sin(bit.sway) * (bit.kind === "firefly" ? 22 : bit.kind === "snow" ? 8 : 14)) * dt;
+          bit.y += bit.vy * dt;
+          if (bit.vr) bit.spin += bit.vr * dt;
+          var off = (bit.halo || bit.r || 20) + 24;
+          if (bit.y > height + off) bit.y = -off;
+          if (bit.y < -off) bit.y = height + off;
+          if (bit.x > width + off) bit.x = -off;
+          if (bit.x < -off) bit.x = width + off;
+        }
+        paint();
+        if (gen === loopGen) requestAnimationFrame(tick);
+      });
+    }
+
+    function stopLoop() {
+      loopGen += 1;
+      looping = false;
+    }
+
+    function setSeason(next) {
+      if (!labels[next]) return;
+      season = next;
+      document.body.setAttribute("data-season", next);
+      var mark = document.getElementById("season-mark");
+      if (mark) mark.textContent = labels[next];
+      fade = still ? 1 : 0.2;
+      populate(next, true);
+      paint();
+      startLoop();
+    }
+
+    function boot() {
+      resize();
+      var query = new URLSearchParams(location.search).get("season");
+      setSeason(labels[query] ? query : seasons[new Date().getMonth()]);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) stopLoop();
+        else startLoop();
+      });
+      if ("IntersectionObserver" in window) {
+        var watch = new IntersectionObserver(function (entries) {
+          onScreen = entries.some(function (entry) { return entry.isIntersecting; });
+          if (onScreen) startLoop();
+          else stopLoop();
+        });
+        watch.observe(canvas);
+      }
+      window.addEventListener("resize", function () {
+        resize();
+        populate(season, true);
+        paint();
+      });
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+    else boot();
+  })();
+</script>
