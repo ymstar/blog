@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { BRAND_ICONS } from '../../data/brand';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts')).sort(
@@ -28,12 +29,15 @@ const seoDescription = post.data.description
   || post.body?.replace(/[#*`>\-\[\]()!]/g, '').slice(0, 120).trim() + '…'
   || post.data.title;
 
+const postImage = post.data.image;
+
 // JSON-LD 结构化数据
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: post.data.title,
   description: seoDescription,
+  image: new URL(postImage || BRAND_ICONS.ogBrandCard, Astro.site).href,
   author: { '@type': 'Person', name: '阿呆', url: 'https://ymstar.cn/about' },
   publisher: { '@type': 'Person', name: '阿呆', url: 'https://ymstar.cn' },
   datePublished: post.data.pubDate.toISOString(),
@@ -63,6 +67,7 @@ const catColor = categoryColors[post.data.category] || 'bg-slate-100 text-slate-
 <Base
   title={`${post.data.title} · 阿呆`}
   description={seoDescription}
+  image={postImage}
   type="article"
   publishedTime={post.data.pubDate}
   tags={post.data.tags}

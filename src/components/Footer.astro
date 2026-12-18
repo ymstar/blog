@@ -1,7 +1,57 @@
 ---
+import { BRAND_MASCOTS, BRAND_WORDMARKS } from '../data/brand';
+
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-surface-border">
-  <p class="py-8 text-center text-base text-ink-muted">© {year} 阿呆</p>
+<footer class="relative overflow-hidden border-t border-surface-border">
+  <div class="container-page relative flex flex-col items-center justify-between gap-2.5 py-7 sm:flex-row sm:pr-20">
+    <a
+      href="/"
+      class="inline-flex items-center opacity-90 transition-opacity hover:opacity-100"
+      aria-label="阿呆不废话 首页"
+    >
+      <img
+        src={BRAND_WORDMARKS.cornerLight}
+        alt="阿呆不废话"
+        width="988"
+        height="336"
+        loading="lazy"
+        decoding="async"
+        class="h-7 w-auto"
+      />
+    </a>
+
+    <p class="text-sm text-ink-muted">© {year} 阿呆 · ymstar</p>
+
+    <img
+      src={BRAND_MASCOTS.daimaoegg.peekBust}
+      alt=""
+      aria-hidden="true"
+      width="452"
+      height="540"
+      loading="lazy"
+      decoding="async"
+      class="footer-peek pointer-events-none select-none"
+    />
+  </div>
 </footer>
+
+<style>
+  .footer-peek {
+    position: absolute;
+    right: 1.5rem;
+    bottom: -4px;
+    height: 46px;
+    width: auto;
+    opacity: 0.92;
+    filter: drop-shadow(0 4px 8px rgba(16, 26, 24, 0.08));
+  }
+
+  @media (max-width: 639px) {
+    .footer-peek {
+      right: 1rem;
+      height: 38px;
+    }
+  }
+</style>

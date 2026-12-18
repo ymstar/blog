@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { BRAND_DUAL_IP } from '../data/brand';
 
 // 公司线：DevOps / 后端经历
 const workExperiences = [
@@ -326,7 +327,44 @@ const contacts = [
       ))}
     </div>
 
-    <!-- ⑦ 联系方式 -->
+    <!-- ⑦ 双 IP 形象 -->
+    <div class="prose prose-slate mt-12 max-w-none prose-headings:text-ink prose-a:text-accent">
+      <h2>双 IP 形象</h2>
+      <p class="text-sm text-ink-muted -mt-2">
+        个人站、知识站与内容创作里并肩出场的两位伙伴 —— 主视觉 3D 阿呆与边角常客呆毛蛋。
+      </p>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {BRAND_DUAL_IP.map((ip) => (
+        <div class="card flex items-start gap-4 p-5">
+          <img
+            src={ip.avatar}
+            alt={ip.name}
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+            class="h-14 w-14 shrink-0 rounded-xl border border-black/5 object-cover"
+          />
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <h3 class="text-base font-bold text-ink">{ip.name}</h3>
+              <span
+                class:list={[
+                  'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium',
+                  ip.id === 'adai' ? 'brand-role-primary' : 'bg-surface-subtle text-ink-muted',
+                ]}
+              >
+                {ip.role}
+              </span>
+            </div>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-light">{ip.summary}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- ⑧ 联系方式 -->
     <div class="prose prose-slate mt-12 max-w-none prose-headings:text-ink prose-a:text-accent">
       <h2>联系方式</h2>
     </div>
@@ -362,6 +400,10 @@ const contacts = [
   .about-open img {
     height: 22rem;
     width: auto;
+  }
+  .brand-role-primary {
+    background: var(--brand-accent-soft, #e3f3f0);
+    color: var(--brand-accent, #0d7a6f);
   }
   @media (max-width: 640px) {
     .about-open {

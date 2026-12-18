@@ -1,0 +1,124 @@
+/* Synced from @ymstar/brand v1.0.0 via `npm run brand:sync`. Do not edit manually. */
+/* ==========================================================================
+   @ymstar/brand — 阿呆不废话 跨项目设计令牌 (自动生成，请勿手改)
+   主轨（浅色）：纸与青玉 × 点睛金
+   副轨（深色）：深海墨青 × 冰川薄荷翡 ([data-brand-theme="dark"])
+   ========================================================================== */
+
+:root,
+[data-brand-theme="light"] {
+  color-scheme: light;
+
+  /* 画布与面层 */
+  --brand-canvas: #F5F7F4;
+  --brand-canvas-mineral: #F5F7F4;
+  --brand-surface: #FFFFFF;
+  --brand-surface-subtle: #EDF2EE;
+  --brand-surface-ink: #101A18;
+
+  /* 墨色与文字层级 */
+  --brand-ink: #111A17;
+  --brand-ink-body: #2F403A;
+  --brand-ink-muted: #52635D;
+  --brand-ink-faint: #74857F;
+
+  /* 青玉主强调 × 点睛金 */
+  --brand-accent: #0D7A6F;
+  --brand-accent-hover: #095E55;
+  --brand-accent-soft: #E3F3F0;
+  --brand-on-accent: #FFFFFF;
+  --brand-gold: #F2C94C;
+  --brand-gold-soft: rgba(242, 201, 76, 0.24);
+
+  /* 语义状态色 */
+  --brand-strike-red: #C93B32;
+  --brand-strike-red-soft: #F8E3E1;
+  --brand-good-teal: #0D7A6F;
+  --brand-mid-amber: #B4690E;
+
+  /* 边线与阴影 */
+  --brand-hairline: rgba(17, 26, 23, 0.08);
+  --brand-shadow-card: 0 16px 44px rgba(16, 26, 24, 0.06), 0 2px 6px rgba(16, 26, 24, 0.03);
+  --brand-shadow-floating: 0 22px 54px rgba(16, 26, 24, 0.10), 0 4px 12px rgba(16, 26, 24, 0.04);
+  --brand-shadow-capsule: 0 14px 32px rgba(16, 26, 24, 0.18);
+  --brand-shadow-window: 0 22px 54px rgba(16, 26, 24, 0.10);
+
+  /* 双轨固定常量（用于深浅混排组件） */
+  --brand-light-canvas: #F5F7F4;
+  --brand-light-accent: #0D7A6F;
+  --brand-dark-canvas: #0C1311;
+  --brand-dark-surface: #131D1A;
+  --brand-dark-accent: #2BB5A4;
+  --brand-dark-accent-alt: #8FA79F;
+
+  /* 字体家族 */
+  --brand-font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --brand-font-display: "Adai Serif", "Noto Serif SC", "Songti SC", serif;
+  --brand-font-subtitle: "Adai Smiley", "Smiley Sans", "Noto Sans SC", "PingFang SC", sans-serif;
+  --brand-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 字阶与行高 */
+  --brand-text-xs: 0.75rem;
+  --brand-leading-xs: 1.45;
+  --brand-text-sm: 0.875rem;
+  --brand-leading-sm: 1.55;
+  --brand-text-base: 1rem;
+  --brand-leading-base: 1.65;
+  --brand-text-lg: 1.125rem;
+  --brand-leading-lg: 1.55;
+  --brand-text-xl: 1.375rem;
+  --brand-leading-xl: 1.38;
+  --brand-text-2xl: 1.75rem;
+  --brand-leading-2xl: 1.28;
+  --brand-text-3xl: 2.25rem;
+  --brand-leading-3xl: 1.2;
+  --brand-text-4xl: 3rem;
+  --brand-leading-4xl: 1.12;
+  --brand-text-display: 4rem;
+  --brand-leading-display: 1.08;
+  --brand-text-hero: 7.5rem;
+  --brand-leading-hero: 1.06;
+
+  /* 圆角体系 */
+  --brand-radius-sm: 14px;
+  --brand-radius-card: 24px;
+  --brand-radius-panel: 32px;
+  --brand-radius-window: 34px;
+  --brand-radius-pill: 999px;
+
+  /* 动效缓动与节奏 */
+  --brand-ease-primary: cubic-bezier(0.16, 1, 0.3, 1);
+  --brand-ease-gallery: cubic-bezier(0.22, 1, 0.36, 1);
+  --brand-ease-wipe: cubic-bezier(0.65, 0, 0.2, 1);
+  --brand-ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+  --brand-duration-fast: 180ms;
+  --brand-duration-base: 320ms;
+  --brand-duration-settle: 520ms;
+  --brand-duration-impact: 480ms;
+  --brand-duration-camera: 600ms;
+}
+
+[data-brand-theme="dark"] {
+  color-scheme: dark;
+
+  --brand-canvas: #0C1311;
+  --brand-canvas-mineral: #0C1311;
+  --brand-surface: #131D1A;
+  --brand-surface-subtle: #1A2723;
+  --brand-surface-ink: #0C1311;
+
+  --brand-ink: #F3F7F5;
+  --brand-ink-body: #D6E2DE;
+  --brand-ink-muted: #8FA79F;
+  --brand-ink-faint: #74857F;
+
+  --brand-accent: #2BB5A4;
+  --brand-accent-hover: #39CBB9;
+  --brand-accent-soft: rgba(43, 181, 164, 0.14);
+  --brand-on-accent: #0C1311;
+  --brand-gold: #F2C94C;
+  --brand-gold-soft: rgba(242, 201, 76, 0.20);
+
+  --brand-hairline: rgba(116, 133, 127, 0.16);
+  --brand-shadow-window: 0 22px 54px rgba(16, 26, 24, 0.16);
+}
